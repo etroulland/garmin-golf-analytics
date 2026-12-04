@@ -68,3 +68,15 @@ def format_relative(value: int | None) -> str:
     if value == 0:
         return "E"
     return f"{value:+d}"
+
+
+def is_gir(strokes: int, putts: int, par: int) -> bool:
+    """True when the green was reached in regulation (`strokes - putts <= par - 2`)."""
+    return (strokes - putts) <= (par - 2)
+
+
+def is_scramble(strokes: int, putts: int, par: int) -> bool | None:
+    """Whether a missed GIR was saved for par or better, or None on a GIR."""
+    if is_gir(strokes, putts, par):
+        return None
+    return strokes <= par

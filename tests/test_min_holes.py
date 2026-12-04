@@ -9,7 +9,7 @@ import json
 
 import pytest
 
-from garmin_golf_analytics import club_report, compare_report, round_report
+from garmin_golf_analytics import club_report, compare_report, par_report, round_report
 from garmin_golf_analytics.rounds_common import MIN_STROKES_9, short_reason
 
 PARS = {"1": 4, "2": 4, "3": 3, "4": 4, "5": 5, "6": 4, "7": 3, "8": 4, "9": 4}
@@ -48,7 +48,7 @@ def write(tmp_path, bundles) -> str:
 # --- the default ----------------------------------------------------------
 
 def test_every_report_defaults_min_holes_to_nine():
-    for module in (round_report, club_report, compare_report):
+    for module in (round_report, club_report, compare_report, par_report):
         option = module.main.__globals__  # the parser lives inside main(); read the constant
         assert option["DEFAULT_MIN_HOLES"] == 9
 

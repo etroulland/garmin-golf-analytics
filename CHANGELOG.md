@@ -6,6 +6,15 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+### Added
+
+- `gga-par` (also `gga par`): scoring breakdown by par (`Par 3`, `Par 4`, `Par 5`),
+  Greens in Regulation (`strokes - putts <= par - 2`) and Scrambling (par or better
+  after a missed GIR). Only holes with usable putt data enter GIR and scrambling,
+  never Garmin's constant fill of 2 putts per hole; holes without par data are
+  skipped and reported. Supports `--min-holes`, `--min-sample`, `--keep-excluded`
+  and `--format json|csv`.
+
 ## [0.0.16] - 2026-10-30
 
 ### Fixed

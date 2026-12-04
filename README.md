@@ -196,9 +196,21 @@ Per hole and per round, so a course played once sits next to one played twenty t
 played fewer than `--min-rounds` times are marked. Putts per hole only count the rounds Garmin
 actually measured.
 
+## Performance by par, GIR and scrambling
+
+```bash
+gga-par rounds/
+```
+
+One row per par (`Par 3`, `Par 4`, `Par 5`): strokes per hole, score over par per hole, par-or-better
+and double-or-worse rates, Greens in Regulation (`strokes - putts <= par - 2`), and scrambling (par
+or better after missing a GIR). Holes without par data are skipped and reported, and GIR /
+scrambling only count holes with usable putt data (`putt_status`) rather than Garmin's constant fill
+of 2 putts per hole.
+
 ## Machine-readable output
 
-`gga-rounds`, `gga-clubs`, `gga-compare`, `gga-tee`, `gga-courses` and `gga-spread` take
+`gga-rounds`, `gga-clubs`, `gga-compare`, `gga-tee`, `gga-courses`, `gga-spread` and `gga-par` take
 `--format json` or `--format csv`. Both write
 records and nothing else on stdout, so they pipe into `jq` or a spreadsheet without scraping padded
 columns.
@@ -226,6 +238,7 @@ src/garmin_golf_analytics/
   tee_report.py         which club keeps the tee shot in play
   course_report.py      the same rounds, one row per course
   spread_report.py      dispersion per club: band, standard deviation, short shots
+  par_report.py         scoring by par (Par 3/4/5), GIR and scrambling
   rounds_common.py      which rounds count, shared by every report
   scoring.py            per-hole par and relative score
   hole_sync.py          tracked shots vs scorecard reconciliation

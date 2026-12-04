@@ -6,7 +6,7 @@ from garmin_golf_analytics import cli
 
 def test_help_without_arguments_returns_error(capsys):
     assert cli.main([]) == 2
-    assert "usage: cli {fetch,clubs,rounds,compare,tee,courses,spread}" in capsys.readouterr().out
+    assert "usage: cli {fetch,clubs,rounds,compare,tee,courses,spread,par}" in capsys.readouterr().out
 
 
 def test_explicit_help_returns_success(capsys):
@@ -44,3 +44,15 @@ def test_dispatch_rewrites_sys_argv(monkeypatch):
     monkeypatch.setattr("garmin_golf_analytics.round_report.main", fake_main)
     cli.main(["rounds", "rounds/", "--min-holes", "18"])
     assert called == ["cli rounds", "rounds/", "--min-holes", "18"]
+
+
+def test_dispatch_supports_par(monkeypatch):
+    seen: list[list[str] | None] = []
+
+    def fake_main(argv=None):
+        seen.append(argv)
+        return 0
+
+    monkeypatch.setattr("garmin_golf_analytics.par_report.main", fake_main)
+    assert cli.main(["par", "rounds/", "--format", "json"]) == 0
+    assert seen == [None]

@@ -40,6 +40,7 @@ gga-compare = "garmin_golf_analytics.compare_report:entry_point"
 gga-tee = "garmin_golf_analytics.tee_report:entry_point"
 gga-courses = "garmin_golf_analytics.course_report:entry_point"
 gga-spread = "garmin_golf_analytics.spread_report:entry_point"
+gga-par = "garmin_golf_analytics.par_report:entry_point"
 
 [tool.setuptools.dynamic]
 version = { attr = "garmin_golf_analytics.__version__" }

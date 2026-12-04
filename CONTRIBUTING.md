@@ -63,6 +63,7 @@ src/garmin_golf_analytics/
   tee_report.py                  tee shot accuracy per club
   course_report.py               one row per course
   spread_report.py               dispersion per club
+  par_report.py                  scoring by par, GIR and scrambling
   cli.py                         the `gga` dispatcher
 ```
 

@@ -7,6 +7,8 @@ from garmin_golf_analytics.scoring import (
     format_relative,
     handicap_strokes,
     hole_pars,
+    is_gir,
+    is_scramble,
     net_score,
     played_par,
     relative_score,
@@ -107,3 +109,18 @@ def test_format_relative_signs():
     assert format_relative(-3) == "-3"
     assert format_relative(0) == "E"
     assert format_relative(None) == "-"
+
+
+def test_is_gir_checks_strokes_to_green():
+    assert is_gir(4, 2, 4) is True
+    assert is_gir(5, 3, 4) is True  # 3-putt bogey still hit the GIR
+    assert is_gir(4, 1, 4) is False
+    assert is_gir(2, 0, 4) is True  # hole-out from fairway counts as GIR
+    assert is_gir(3, 0, 4) is False  # chip-in from off the green is not a GIR
+
+
+def test_is_scramble_requires_missed_gir():
+    assert is_scramble(4, 2, 4) is None
+    assert is_scramble(4, 1, 4) is True
+    assert is_scramble(3, 0, 4) is True
+    assert is_scramble(5, 2, 4) is False

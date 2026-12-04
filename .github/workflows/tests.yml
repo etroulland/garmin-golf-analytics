@@ -47,3 +47,4 @@ jobs:
           gga-tee --help
           gga-courses --help
           gga-spread --help
+          gga-par --help
