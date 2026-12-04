@@ -6,6 +6,8 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+## [0.0.17] - 2026-12-04
+
 ### Added
 
 - `gga-par` (also `gga par`): scoring breakdown by par (`Par 3`, `Par 4`, `Par 5`),
